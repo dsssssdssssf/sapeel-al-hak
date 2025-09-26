@@ -1,0 +1,1647 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سبيل الحق - دين الإسلام الحق</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap');
+        
+        :root {
+            --primary-color: #1e3a8a;
+            --secondary-color: #f59e0b;
+            --light-color: #f8fafc;
+            --dark-color: #1e293b;
+            --bg-color: #ffffff;
+            --text-color: #1e293b;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        .dark-mode {
+            --primary-color: #3b82f6;
+            --secondary-color: #f59e0b;
+            --light-color: #1e293b;
+            --dark-color: #f8fafc;
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: var(--transition);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-color), #0f172a);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://i.pinimg.com/1200x/34/14/8f/34148f6bc4821eeb259967f490a1f4bc.jpg') center/cover;
+            opacity: 0.2;
+            z-index: 0;
+        }
+        
+        header .container {
+            position: relative;
+            z-index: 1;
+        }
+        
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 900;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            font-weight: 400;
+        }
+        
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: var(--secondary-color);
+            color: var(--dark-color);
+            border: none;
+            padding: 10px 15px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .theme-toggle:hover {
+            transform: scale(1.05);
+        }
+        
+        .icons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            padding: 3rem 0;
+        }
+        
+        .icon-card {
+            background: var(--light-color);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+            cursor: pointer;
+            border: 2px solid var(--primary-color);
+        }
+        
+        .icon-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .icon-card i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin: 1.5rem 0;
+            display: block;
+            z-index: 10;
+        }
+        
+        .icon-card.azkar-card i::before {
+            content: "\f185"; /* أيقونة الشمس */
+        }
+        
+        .icon-card.azkar-card:hover i::before {
+            content: "\f186"; /* أيقونة القمر */
+        }
+        
+        .icon-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+        
+        .icon-card p {
+            padding: 0 1.5rem 1.5rem;
+            color: var(--text-color);
+        }
+        
+        .content-section {
+            display: none;
+            padding: 3rem 0;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .content-section.active {
+            display: block;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-header h2::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: var(--secondary-color);
+            border-radius: 2px;
+        }
+        
+        .back-button {
+            display: inline-block;
+            margin-bottom: 1.5rem;
+            background: var(--primary-color);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .back-button:hover {
+            background: var(--secondary-color);
+        }
+        
+        .content-box {
+            background: var(--light-color);
+            border-radius: 10px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+        }
+        
+        .content-box h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 0.5rem;
+        }
+        
+        .quran-text {
+            font-family: 'Traditional Arabic', 'Arial', sans-serif;
+            font-size: 1.5rem;
+            line-height: 2.5rem;
+            text-align: right;
+            color: #1a365d;
+            margin-bottom: 1rem;
+        }
+        
+        .hadith-text, .fatwa-text, .dua-text, .azkar-text {
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .copy-btn {
+            background: var(--secondary-color);
+            color: var(--dark-color);
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 1rem;
+            font-weight: bold;
+            transition: var(--transition);
+        }
+        
+        .copy-btn:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .saved-items {
+            background: var(--light-color);
+            border-radius: 10px;
+            padding: 2rem;
+            margin-top: 3rem;
+            box-shadow: var(--shadow);
+        }
+        
+        .saved-items h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+        }
+        
+        .saved-item {
+            background: var(--bg-color);
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-radius: 5px;
+            border-left: 4px solid var(--secondary-color);
+        }
+        
+        .clear-btn {
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 1rem;
+            font-weight: bold;
+            transition: var(--transition);
+        }
+        
+        .clear-btn:hover {
+            background: #dc2626;
+        }
+        
+        footer {
+            background: linear-gradient(135deg, var(--primary-color), #0f172a);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .icons-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="theme-toggle" id="themeToggle">
+        <i class="fas fa-moon"></i> الوضع الليلي
+    </button>
+    
+    <header>
+        <div class="container">
+            <h1>سبيل الحق</h1>
+            <p class="subtitle">موقع الإسلام الحق - دليلك إلى القرآن والسنة</p>
+        </div>
+    </header>
+    
+    <main class="container">
+        <div class="icons-grid" id="mainGrid">
+            <div class="icon-card" data-section="quran">
+                <i class="fas fa-quran"></i>
+                <h3>تفسير الطبري</h3>
+                <p>تفسير القرآن الكريم للإمام الطبري - أمهات التفاسير</p>
+            </div>
+            
+            <div class="icon-card" data-section="hadith">
+                <i class="fas fa-book-open"></i>
+                <h3>الأحاديث النبوية</h3>
+                <p>مجموعة من الأحاديث الصحيحة من كتب السنة المعتمدة</p>
+            </div>
+            
+            <div class="icon-card" data-section="fatwa">
+                <i class="fas fa-scroll"></i>
+                <h3>فتاوى ابن تيمية</h3>
+                <p>مجموعة من الفتاوى الشرعية لشيخ الإسلام ابن تيمية</p>
+            </div>
+            
+            <div class="icon-card" data-section="dua">
+                <i class="fas fa-hands-praying"></i>
+                <h3>الأدعية المأثورة</h3>
+                <p>أدعية من القرآن والسنة الصحيحة لأحوال المسلم المختلفة</p>
+            </div>
+            
+            <div class="icon-card azkar-card" data-section="azkar">
+                <i class="fas fa-sun"></i>
+                <h3>أذكار الصباح والمساء</h3>
+                <p>أذكار الصباح والمساء الثابتة عن النبي صلى الله عليه وسلم</p>
+            </div>
+        
+           
+            
+</div>
+
+         </div>
+
+        <!-- تفسير الطبري -->
+        <div class="content-section" id="quran-section">
+            <div class="section-header">
+                <h2><i class="fas fa-quran"></i> تفسير الطبري</h2>
+            </div>
+            
+            <a href="#" class="back-button" onclick="showMainGrid()"><i class="fas fa-arrow-left"></i> العودة</a>
+            
+            <div class="content-box">
+                <h3>سورة الفاتحة</h3>
+                <p class="quran-text">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+                <p>قال الطبري في تفسير البسملة: "الله جميل يحب الجمال، وهو الرحمن الرحيم، الذي وسعت رحمته كل شيء"</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling.previousElementSibling)">نسخ التفسير</button>
+                <button class="copy-btn" onclick="saveItem('تفسير سورة الفاتحة - الطبري', this.previousElementSibling.previousElementSibling.textContent)">حفظ التفسير</button>
+            </div>
+            
+            <div class="content-box">
+                <h3>سورة البقرة - الآية 255 (آية الكرسي)</h3>
+                <p class="quran-text">اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ</p>
+                <p>قال الطبري: "هذه أعظم آية في القرآن، فيها من صفات الله وعظمته ما يجل عن الوصف، والكرسي موضع قدميه جل وعلا"</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling.previousElementSibling)">نسخ التفسير</button>
+                <button class="copy-btn" onclick="saveItem('تفسير آية الكرسي - الطبري', this.previousElementSibling.previousElementSibling.textContent)">حفظ التفسير</button>
+            </div>
+        </div>
+        
+        <!-- الأحاديث النبوية - 30 حديثاً -->
+        <div class="content-section" id="hadith-section">
+            <div class="section-header">
+                <h2><i class="fas fa-book-open"></i> الأحاديث النبوية</h2>
+            </div>
+            
+            <a href="#" class="back-button" onclick="showMainGrid()"><i class="fas fa-arrow-left"></i> العودة</a>
+            
+            <div class="content-box">
+                <h3>حديث النية</h3>
+                <p class="hadith-text">عن أمير المؤمنين أبي حفص عمر بن الخطاب رضي الله عنه قال: سمعت رسول الله صلى الله عليه وسلم يقول: "إنما الأعمال بالنيات، وإنما لكل امرئ ما نوى، فمن كانت هجرته إلى الله ورسوله، فهجرته إلى الله ورسوله، ومن كانت هجرته لدنيا يصيبها أو امرأة ينكحها، فهجرته إلى ما هاجر إليه". رواه البخاري ومسلم</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling)">نسخ الحديث</button>
+                <button class="copy-btn" onclick="saveItem('حديث النية', this.previousElementSibling.textContent)">حفظ الحديث</button>
+            </div>
+            
+            <div class="content-box">
+                <h3>حديث الإسلام والإيمان والإحسان</h3>
+                <p class="hadith-text">عن عمر رضي الله عنه أيضاً قال: بينما نحن جلوس عند رسول الله صلى الله عليه وسلم ذات يوم إذ طلع علينا رجل شديد بياض الثياب، شديد سواد الشعر، لا يرى عليه أثر السفر، ولا يعرفه منا أحد، حتى جلس إلى النبي صلى الله عليه وسلم فأسند ركبتيه إلى ركبتيه، ووضع كفيه على فخذيه، وقال: يا محمد أخبرني عن الإسلام... (حديث جبريل الطويل). رواه مسلم</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling)">نسخ الحديث</button>
+                <button class="copy-btn" onclick="saveItem('حديث جبريل', this.previousElementSibling.textContent)">حفظ الحديث</button>
+            </div>
+
+            <div class="content-box">
+                <h3>حديث رقم 3</h3>
+                <p class="hadith-text">عن عبد الله بن عمر رضي الله عنهما قال: قال رسول الله صلى الله عليه وسلم: "المسلم من سلم المسلمون من لسانه ويده". رواه البخاري (10)، ومسلم (40).</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling)">نسخ الحديث</button>
+                <button class="copy-btn" onclick="saveItem('حديث رقم 3', this.previousElementSibling.textContent)">حفظ الحديث</button>
+            </div>
+
+            <div class="content-box">
+                <h3>حديث رقم 4</h3>
+                <p class="hadith-text">عن أبي هريرة رضي الله عنه قال: قال رسول الله صلى الله عليه وسلم: "من لا يشكر الناس لا يشكر الله". رواه الترمذي (1954) وقال: حديث حسن صحيح.</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling)">نسخ الحديث</button>
+                <button class="copy-btn" onclick="saveItem('حديث رقم 4', this.previousElementSibling.textContent)">حفظ الحديث</button>
+            </div>
+
+            <div class="content-box">
+                <h3>حديث رقم 5</h3>
+                <p class="hadith-text">عن النعمان بن بشير رضي الله عنه قال: قال رسول الله صلى الله عليه وسلم: "مثل المؤمنين في توادهم وتراحمهم وتعاطفهم كمثل الجسد الواحد". رواه البخاري (6011)، ومسلم (2586).</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling)">نسخ الحديث</button>
+                <button class="copy-btn" onclick="saveItem('حديث رقم 5', this.previousElementSibling.textContent)">حفظ الحديث</button>
+            </div>
+
+            <div class="content-box">
+                <h3>حديث رقم 6</h3>
+                <p class="hadith-text">عن أنس بن مالك رضي الله عنه قال: قال رسول الله صلى الله عليه وسلم: "لا يؤمن أحدكم حتى يحب لأخيه ما يحب لنفسه". رواه البخاري (13)، ومسلم (45).</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling)">نسخ الحديث</button>
+                <button class="copy-btn" onclick="saveItem('حديث رقم 6', this.previousElementSibling.textContent)">حفظ الحديث</button>
+            </div>
+
+            <div class="content-box">
+                <h3>حديث رقم 7</h3>
+                <p class="hadith-text">عن أبي هريرة رضي الله عنه قال: قال رسول الله صلى الله عليه وسلم: "من حسن إسلام المرء تركه ما لا يعنيه". رواه الترمذي (2318) وقال: حسن.</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling)">نسخ الحديث</button>
+                <button class="copy-btn" onclick="saveItem('حديث رقم 7', this.previousElementSibling.textContent)">حفظ الحديث</button>
+            </div>
+
+            <div class="content-box">
+                <h3>حديث رقم 8</h3>
+                <p class="hadith-text">عن أبي ذر الغفاري رضي الله عنه قال: قال لي النبي صلى الله عليه وسلم: "اتق الله حيثما كنت، وأتبع السيئة الحسنة تمحها، وخالق الناس بخلق حسن". رواه الترمذي (1987) وقال: حسن صحيح.</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling)">نسخ الحديث</button>
+                <button class="copy-btn" onclick="saveItem('حديث رقم 8', this.previousElementSibling.textContent)">حفظ الحديث</button>
+            </div>
+
+            <div class="content-box">
+                <h3>حديث رقم 9</h3>
+                <p class="hadith-text">عن عبد الله بن مسعود رضي الله عنه قال: قال رسول الله صلى الله عليه وسلم: "لا يدخل الجنة من كان في قلبه مثقال ذرة من كبر". رواه مسلم (91).</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling)">نسخ الحديث</button>
+                <button class="copy-btn" onclick="saveItem('حديث رقم 9', this.previousElementSibling.textContent)">حفظ الحديث</button>
+            </div>
+
+            <div class="content-box">
+                <h3>حديث رقم 10</h3>
+                <p class="hadith-text">عن أبي هريرة رضي الله عنه قال: قال رسول الله صلى الله عليه وسلم: "بينما رجل يمشي بطريق، اشتد عليه العطش، فوجد بئرًا فنزل فيها فشرب... فشكر الله له فغفر له". رواه البخاري (2363)، ومسلم (2244).</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling)">نسخ الحديث</button>
+                <button class="copy-btn" onclick="saveItem('حديث رقم 10', this.previousElementSibling.textContent)">حفظ الحديث</button>
+            </div>
+
+            <div class="content-box">
+                <h3>حديث رقم 11</h3>
+                <p class="hadith-text">عن ابن عباس رضي الله عنهما أن النبي صلى الله عليه وسلم قال: "احفظ الله يحفظك، احفظ الله تجده تجاهك". رواه الترمذي (2516) وقال: حسن صحيح.</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling)">نسخ الحديث</button>
+                <button class="copy-btn" onclick="saveItem('حديث رقم 11', this.previousElementSibling.textContent)">حفظ الحديث</button>
+            </div>
+
+            <div class="content-box">
+                <h3>حديث رقم 12</h3>
+                <p class="hadith-text">عن عبد الله بن عمر رضي الله عنهما قال: أخذ رسول الله صلى الله عليه وسلم بمنكبي فقال: "كن في الدنيا كأنك غريب أو عابر سبيل". رواه البخاري (6416).</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling)">نسخ الحديث</button>
+                <button class="copy-btn" onclick="saveItem('حديث رقم 12', this.previousElementSibling.textContent)">حفظ الحديث</button>
+            </div>
+
+            <div class="content-box">
+                <h3>حديث رقم 13</h3>
+                <p class="hadith-text">عن أبي هريرة رضي الله عنه قال: قال رسول الله صلى الله عليه وسلم: "الدال على الخير كفاعله". رواه الترمذي (2670) وقال: حسن صحيح.</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling)">نسخ الحديث</button>
+                <button class="copy-btn" onclick="saveItem('حديث رقم 13', this.previousElementSibling.textContent)">حفظ الحديث</button>
+            </div>
+
+            <div class="content-box">
+                <h3>حديث رقم 14</h3>
+                <p class="hadith-text">عن أنس رضي الله عنه قال: قال رسول الله صلى الله عليه وسلم: "يسروا ولا تعسروا، وبشروا ولا تنفروا". رواه البخاري (69)، ومسلم (1734).</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling)">نسخ الحديث</button>
+                <button class="copy-btn" onclick="saveItem('حديث رقم 14', this.previousElementSibling.textContent)">حفظ الحديث</button>
+            </div>
+
+            <div class="content-box">
+                <h3>حديث رقم 15</h3>
+                <p class="hadith-text">عن عبد الله بن مسعود رضي الله عنه قال: قال رسول الله صلى الله عليه وسلم: "المرء مع من أحب". رواه البخاري (6169)، ومسلم (2640).</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling)">نسخ الحديث</button>
+                <button class="copy-btn" onclick="saveItem('حديث رقم 15', this.previousElementSibling.textContent)">حفظ الحديث</button>
+            </div>
+
+            <div class="content-box">
+                <h3>حديث رقم 16</h3>
+                <p class="hadith-text">عن أبي هريرة رضي الله عنه قال: قال رسول الله صلى الله عليه وسلم: "الكلمة الطيبة صدقة". رواه البخاري (2989)، ومسلم (1009).</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling)">نسخ الحديث</button>
+                <button class="copy-btn" onclick="saveItem('حديث رقم 16', this.previousElementSibling.textContent)">حفظ الحديث</button>
+            </div>
+
+            <div class="content-box">
+                <h3>حديث رقم 17</h3>
+                <p class="hadith-text">عن عبد الله بن عمرو رضي الله عنهما قال: قال رسول الله صلى الله عليه وسلم: "خير الناس أنفعهم للناس". رواه الطبراني في المعجم الكبير، وحسنه الألباني.</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling)">نسخ الحديث</button>
+                <button class="copy-btn" onclick="saveItem('حديث رقم 17', this.previousElementSibling.textContent)">حفظ الحديث</button>
+            </div>
+
+            <div class="content-box">
+                <h3>حديث رقم 18</h3>
+                <p class="hadith-text">عن عبد الله بن مسعود رضي الله عنه قال: قال رسول الله صلى الله عليه وسلم: "من حسن إسلام المرء تركه ما لا يعنيه". رواه الترمذي (2313)، وقال: حسن.</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling)">نسخ الحديث</button>
+                <button class="copy-btn" onclick="saveItem('حديث رقم 18', this.previousElementSibling.textContent)">حفظ الحديث</button>
+            </div>
+
+            <div class="content-box">
+                <h3>حديث رقم 19</h3>
+                <p class="hadith-text">عن جابر بن عبد الله رضي الله عنهما قال: قال رسول الله صلى الله عليه وسلم: "المسلم من سلم المسلمون من لسانه ويده". رواه البخاري (10) ومسلم (45).</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling)">نسخ الحديث</button>
+                <button class="copy-btn" onclick="saveItem('حديث رقم 19', this.previousElementSibling.textContent)">حفظ الحديث</button>
+            </div>
+
+            <div class="content-box">
+                <h3>حديث رقم 20</h3>
+                <p class="hadith-text">عن أبي هريرة رضي الله عنه قال: قال رسول الله صلى الله عليه وسلم: "إنما الأعمال بالنيات، وإنما لكل امرئ ما نوى". رواه البخاري (1) ومسلم (1907).</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling)">نسخ الحديث</button>
+                <button class="copy-btn" onclick="saveItem('حديث رقم 20', this.previousElementSibling.textContent)">حفظ الحديث</button>
+            </div>
+
+            <div class="content-box">
+                <h3>حديث رقم 21</h3>
+                <p class="hadith-text">عن أنس رضي الله عنه قال: قال رسول الله صلى الله عليه وسلم: "لا يؤمن أحدكم حتى يحب لأخيه ما يحب لنفسه". رواه البخاري (13) ومسلم (45).</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling)">نسخ الحديث</button>
+                <button class="copy-btn" onclick="saveItem('حديث رقم 21', this.previousElementSibling.textContent)">حفظ الحديث</button>
+            </div>
+
+            <div class="content-box">
+                <h3>حديث رقم 22</h3>
+                <p class="hadith-text">عن أبي أيوب الأنصاري رضي الله عنه قال: قال رسول الله صلى الله عليه وسلم: "من نفس عن مؤمن كربة من كرب الدنيا نفس الله عنه كربة من كرب يوم القيامة". رواه مسلم (2699).</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling)">نسخ الحديث</button>
+                <button class="copy-btn" onclick="saveItem('حديث رقم 22', this.previousElementSibling.textContent)">حفظ الحديث</button>
+            </div>
+
+            <div class="content-box">
+                <h3>حديث رقم 23</h3>
+                <p class="hadith-text">عن عبد الله بن عمر رضي الله عنهما قال: قال رسول الله صلى الله عليه وسلم: "يسروا ولا تعسروا وبشروا ولا تنفروا". رواه البخاري (69) ومسلم (1734).</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling)">نسخ الحديث</button>
+                <button class="copy-btn" onclick="saveItem('حديث رقم 23', this.previousElementSibling.textContent)">حفظ الحديث</button>
+            </div>
+
+            <div class="content-box">
+                <h3>حديث رقم 24</h3>
+                <p class="hadith-text">عن عبد الله بن مسعود رضي الله عنه قال: قال رسول الله صلى الله عليه وسلم: "لا حسد إلا في اثنتين: رجل آتاه الله مالاً فسلطه على هلكته في الحق، ورجل آتاه الله الحكمة فقام بها ونصح بها الناس". رواه البخاري (5675) ومسلم (2666).</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling)">نسخ الحديث</button>
+                <button class="copy-btn" onclick="saveItem('حديث رقم 24', this.previousElementSibling.textContent)">حفظ الحديث</button>
+            </div>
+
+            <div class="content-box">
+                <h3>حديث رقم 25</h3>
+                <p class="hadith-text">عن عبد الله بن عباس رضي الله عنهما قال: قال رسول الله صلى الله عليه وسلم: "من يرد الله به خيراً يصب منه". رواه البخاري (5370).</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling)">نسخ الحديث</button>
+                <button class="copy-btn" onclick="saveItem('حديث رقم 25', this.previousElementSibling.textContent)">حفظ الحديث</button>
+            </div>
+
+            <div class="content-box">
+                <h3>حديث رقم 26</h3>
+                <p class="hadith-text">عن أبي هريرة رضي الله عنه قال: قال رسول الله صلى الله عليه وسلم: "من كان يؤمن بالله واليوم الآخر فليقل خيراً أو ليصمت". رواه البخاري (6136) ومسلم (47).</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling)">نسخ الحديث</button>
+                <button class="copy-btn" onclick="saveItem('حديث رقم 26', this.previousElementSibling.textContent)">حفظ الحديث</button>
+            </div>
+
+            <div class="content-box">
+                <h3>حديث رقم 27</h3>
+                <p class="hadith-text">عن عائشة رضي الله عنها قالت: قال رسول الله صلى الله عليه وسلم: "إنما مثل الجليس الصالح والجليس السوء كمثل صاحب المسك ونافخ الكير". رواه البخاري (5534) ومسلم (2628).</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling)">نسخ الحديث</button>
+                <button class="copy-btn" onclick="saveItem('حديث رقم 27', this.previousElementSibling.textContent)">حفظ الحديث</button>
+            </div>
+
+            <div class="content-box">
+                <h3>حديث رقم 28</h3>
+                <p class="hadith-text">عن أبي هريرة رضي الله عنه قال: قال رسول الله صلى الله عليه وسلم: "الراحمون يرحمهم الرحمن، ارحموا من في الأرض يرحمكم من في السماء". رواه الترمذي (1924) وقال: حسن.</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling)">نسخ الحديث</button>
+                <button class="copy-btn" onclick="saveItem('حديث رقم 28', this.previousElementSibling.textContent)">حفظ الحديث</button>
+            </div>
+
+            <div class="content-box">
+                <h3>حديث رقم 29</h3>
+                <p class="hadith-text">عن عبد الله بن مسعود رضي الله عنه قال: قال رسول الله صلى الله عليه وسلم: "الدين النصيحة، قلنا: لمن؟ قال: لله ولكتابه ولهداه ورسوله وأئمة المسلمين وعامتهم". رواه مسلم (55).</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling)">نسخ الحديث</button>
+                <button class="copy-btn" onclick="saveItem('حديث رقم 29', this.previousElementSibling.textContent)">حفظ الحديث</button>
+            </div>
+
+            <div class="content-box">
+                <h3>حديث رقم 30</h3>
+                <p class="hadith-text">عن ابن عمر رضي الله عنهما قال: قال رسول الله صلى الله عليه وسلم: "لا يؤمن أحدكم حتى يحب لأخيه ما يحب لنفسه". رواه البخاري (13) ومسلم (45).</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling)">نسخ الحديث</button>
+                <button class="copy-btn" onclick="saveItem('حديث رقم 30', this.previousElementSibling.textContent)">حفظ الحديث</button>
+            </div>
+        </div>
+
+        <!-- فتاوى ابن تيمية - 30 فتوى -->
+        <div class="content-section" id="fatwa-section">
+            <div class="section-header">
+                <h2><i class="fas fa-scroll"></i> فتاوى ابن تيمية</h2>
+            </div>
+            
+            <a href="#" class="back-button" onclick="showMainGrid()"><i class="fas fa-arrow-left"></i> العودة</a>
+            
+            <div class="content-box">
+                <h3>حكم سب الله تعالى</h3>
+                <p class="fatwa-text">قال ابن تيمية رحمه الله: ""من سبّ الله تعالى صريحًا فهو كافر بالإجماع، يستتاب، فإن تاب وإلا قتل." ولو قال كنت غاضباً</p>
+                <h3>حكمه</h3>
+                 <p class="fatwa-text">1.سبّ الله كفرٌ أكبر يخرج من ملة الإسلام.</p>
+                 <p class="fatwa-text">2.يُستتاب، فإن تاب توبة صادقة قُبلت، وإلا:
+يُقتل في بلاد المسلمين (حد الردة).</p>
+                 <p class="fatwa-text">3.لا يُصلى عليه ولا يُدفن في مقابر المسلمين إن مات على الكفر</p>
+                 <p class="fatwa-text">4.يجب على من سمعه:
+الإنكار فورًا
+مفارقته
+رفع أمره للقضاء الشرعي إن أمكن</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling)">نسخ الفتوى</button>
+                <button class="copy-btn" onclick="saveItem('فتوى حكم سب الله - ابن تيمية', this.previousElementSibling.textContent)">حفظ الفتوى</button>
+            </div>
+            
+            <div class="content-box">
+                <h3>حكم سب النبي محمد صلى الله عليه وسلم</h3>
+                <p class="fatwa-text">قال ابن تيمية: "من سب نبياً من الانبياء وجب قتله وهوه كافر مرتد عن الاسلام سواء كان مسلما او كافرا "</p>
+                <h3>حكمه</h3>
+                 <p class="fatwa-text"> 1.كافر مرتد ولو ادعى الاسلام</p>
+                  <p class="fatwa-text"> 2.يُستتاب، فإن تاب قبلت توبته عند بعض العلماء، وبعضهم قال لا تُقبل في الدنيا ويُقتل، ويُترك أمره لله في الآخرة.</p>
+                   <p class="fatwa-text"> 3.لا يُغسّل ولا يُصلّى عليه إن مات على ذلك، ويُحكم عليه بحكم المرتدين.</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling)">نسخ الفتوى</button>
+                <button class="copy-btn" onclick="saveItem('فتوى حكم سب النبي - ابن تيمية', this.previousElementSibling.textContent)">حفظ الفتوى</button>
+            </div>
+
+            <div class="content-box">
+                <h3>حكم سب الصحابة رضي الله عنهم</h3>
+                <p class="fatwa-text">قال شيخ الإسلام ابن تيمية رحمه الله: ""من سبّ الصحابة سبًّا يقدح في عدالتهم ودينهم، فهو كافر عند جماهير العلماء."
+ وقال في "منهاج السنة النبوية":
+"من اعتقد أن الصحابة ارتدوا بعد النبي إلا قليلًا، فهو أكفر من اليهود والنصارى."</p>
+                <h3>حكمه</h3>
+                <p class="fatwa-text">1.من سبّ الصحابة طعنًا في دينهم أو اتهمهم بالنفاق
+🔸 كافر مرتد عن الإسلام.</p>
+                <p class="fatwa-text">2.من قذف أم المؤمنين عائشة رضي الله عنها
+🔸 كافر بالإجماع، لقوله تعالى:
+
+"يَعِظُكُمُ اللّهُ أَن تَعُودُوا لِمِثْلِهِ أَبَدًا" [النور:17</p>
+                <p class="fatwa-text">3.من قال إن الصحابة ارتدوا بعد وفاة النبي ﷺ
+🔸 أكفر من اليهود والنصارى.</p>
+                <p class="fatwa-text">4.من سبّهم سبًا لا يقدح في دينهم (مثل وصف أحدهم بالبخل أو قلة العلم):
+🔸 فاسق مبتدع، لا يُكفَّر، لكن يُؤدّب ويُعزر.</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling)">نسخ الفتوى</button>
+                <button class="copy-btn" onclick="saveItem('فتوى حكم سب الصحابة - ابن تيمية', this.previousElementSibling.textContent)">حفظ الفتوى</button>
+            </div>
+
+            <div class="content-box">
+                <h3>حكم من يستهزئ بالله والدين</h3>
+                <p class="fatwa-text">قال شيخ الإسلام: ""الاستهزاء بالله أو بآياته أو برسوله كُفرٌ صريح، سواء كان استهزاءً بكلامه أو بأحكامه، أو بشرعه، أو بصفاته، وهذا بالإجماع."</p>
+                <h3>حكمه</h3>
+                <p class="fatwa-text">1.الاستهزاء بالله أو بدينه أو بآياته أو برسوله = كفر وردة عن الإسلام</p>
+                <p class="fatwa-text">2.لا فرق بين الجِد والمزاح، فكل من استهزأ كافر سواء قالها مازحًا أو غاضبًا.</p>
+                <p class="fatwa-text">3.إن لم يتب، يُقتل حدًا كمرتد في الدولة الإسلامية</p>
+                <p class="fatwa-text">4.ابن تيمية استدل بآية التوبة (65–66):
+"قُلْ أَبِاللَّهِ وَآيَاتِهِ وَرَسُولِهِ كُنتُمْ تَسْتَهْزِئُونَ... قَدْ كَفَرْتُمْ بَعْدَ إِيمَانِكُمْ"</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling)">نسخ الفتوى</button>
+                <button class="copy-btn" onclick="saveItem('فتوى حكم الاستهزاء بالله والدين - ابن تيمية', this.previousElementSibling.textContent)">حفظ الفتوى</button>
+            </div>
+
+
+            <div class="content-box">
+                <h3>حكم السخرية من شعائر الإسلام</h3>
+                <p class="fatwa-text">قال شيخ الإسلام: ""من استهزأ بشيء من دين الله، أو بأمر من أوامره، أو بنبيه، فهو كافر مرتدّ، سواء كان مازحًا أو جادًا، ولا يُعذر بالجهل أو الغضب."</p>
+                <h3>حكمه</h3>
+                <p class="fatwa-text">1.السخرية من شعائر الإسلام كفر صريح وردة عن الإسلام</p>
+                <p class="fatwa-text">2.لا يُعذر صاحبها بالجهل أو المزاح أو الغضب.</p>
+                <p class="fatwa-text">3.يُستتاب فورا، فإن تاب قبلت توبته.</p>
+                <p class="fatwa-text">4.إن لم يتب، يُقتل حد الردة في بلاد المسلمين.</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling)">نسخ الفتوى</button>
+                <button class="copy-btn" onclick="saveItem('فتوى السخرية من شعائر الإسلام - ابن تيمية', this.previousElementSibling.textContent)">حفظ الفتوى</button>
+            </div>
+
+            
+            <div class="content-box">
+                <h3>حكم سب أهل العلم </h3>
+                <p class="fatwa-text">قال ابن تيمية: "من المعروف أن أعداء الله يُظهرون الطعن في العلماء ليصدوا الناس عن الشريعة، فإذا أبغضت العالم أبغضت ما معه من العلم، فتقع في الشر كله."</p>
+                <h3>حكمه</h3>
+                <p class="fatwa-text">1.سبّ أهل العلم حرام وكبيرة من الكبائر.</p>
+                <p class="fatwa-text">2.من سبّهم لأشخاصهم دون الطعن في الدين
+🔹 فهو فاسق، وآثم، ويُخشى عليه من سوء الخاتمة.</p>
+                <p class="fatwa-text">3.من سبّهم طعنًا في الدين أو سخرًا من علمهم الشرعي
+🔸 فهو كافر مرتدّ، لأن الطعن فيهم طعن في الشريعة نفسها.</p>
+                <p class="fatwa-text">4.العلماء ورثة الأنبياء، فسبّهم فيه تجرّؤ على ميراث النبوة.</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling)">نسخ الفتوى</button>
+                <button class="copy-btn" onclick="saveItem('فتوى سب أهل العلم والدين - ابن تيمية', this.previousElementSibling.textContent)">حفظ الفتوى</button>
+            </div>
+
+            <div class="content-box">
+                <h3>حكم سرقه</h3>
+                <p class="fatwa-text">قال ابن تيمية رحمه الله: ""حد السرقة ثابت بالكتاب والسنة والإجماع، وهو قطع اليد، وهذا حد واجب لا يجوز تركه بتأويل ولا بشبهة باطلة."</p>
+               <h3>حكمه</h3>
+                <p class="fatwa-text">1السرقة من الكبائر ومن أعظم الذنوب في الإسلام..</p>
+                <p class="fatwa-text">2.يُقطع السارق إذا توفرت الشروط:
+بلغ المال نصابًا (ربع دينار فأكثر).
+أخذ المال من حرز (مكان محفوظ).</p>
+                <p class="fatwa-text">3.القطع فيه مصلحة عظيمة:
+حفظ أموال الناس
+زجر للمجرمين
+تحقيق للعدل</p>
+                <p class="fatwa-text">4.لا يُقطع التائب إذا تاب قبل القبض عليه.</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling)">نسخ الفتوى</button>
+                <button class="copy-btn" onclick="saveItem('فتوى الاستهزاء بآيات القرآن - ابن تيمية', this.previousElementSibling.textContent)">حفظ الفتوى</button>
+            </div>
+
+            <div class="content-box">
+                <h3>حكم قراءة الفاتحة على القبور</h3>
+                <p class="fatwa-text">قال ابن تيمية: "قراءة الفاتحة على القبور بدعة لم يفعلها النبي صلى الله عليه وسلم ولا أصحابه، ولا يجوز تخصيص القبور بقراءة معينه</p>
+                <h3>حكمه</h3>
+                <p class="fatwa-text">1.هي بدعة محدثة في الدين لا أصل لها في السنة.</p>
+                <p class="fatwa-text">2.العبادات توقيفية، فلا يُشرع فعلها إلا بدليل شرعي.</p>
+                <p class="fatwa-text">3.الدعاء والاستغفار للميت على القبر جائز ومشروع، لكن قراءة الفاتحة خاصة لا دليل عليها.</p>
+                <p class="fatwa-text">4.لأفضل ترك قراءة الفاتحة على القبور والتمسك بالسنة في ذلك.</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling)">نسخ الفتوى</button>
+                <button class="copy-btn" onclick="saveItem('فتوى قراءة الفاتحة على القبور - ابن تيمية', this.previousElementSibling.textContent)">حفظ الفتوى</button>
+            </div>
+
+            <div class="content-box">
+                <h3>حكم البدع في الدين</h3>
+                <p class="fatwa-text">قال شيخ الإسلام ابن تيميه "البدعة شرّ، وأصل كل شرّ، وهي سبب في تفريق المسلمين وضلالهم."</p>
+                <h3>حكمه</h3>
+                <p class="fatwa-text">1.لبدعة هي الابتداع في الدين بدون دليل شرعي.</p>
+                <p class="fatwa-text">2.ل بدعة ضلالة، وكل ضلالة في النار.</p>
+                <p class="fatwa-text">3.من اتبع بدعة فقد كفر أو خرج عن سبيل السنة، خصوصًا إذا كانت في العقيدة أو العبادة.</p>
+                <p class="fatwa-text">4.يجب على المسلم ترك البدع والعودة إلى الكتاب والسنة بفهم السلف.</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling)">نسخ الفتوى</button>
+                <button class="copy-btn" onclick="saveItem('فتوى حكم البدع في الدين - ابن تيمية', this.previousElementSibling.textContent)">حفظ الفتوى</button>
+            </div>
+
+            <div class="content-box">
+                <h3>حكم التصوير</h3>
+                <p class="fatwa-text">قال ابن تيمية: ""الرسوم التي فيها تصوير ذوات الأرواح محرمة، لما في ذلك من التشبه بالخلق، وهو من الكبائر."</p>
+                <h3>حكمه</h3>
+                <p class="fatwa-text">1.تصوير الصور التي تُشبه خلق الله - كالناس والحيوانات - محرّم شرعًا.</p>
+                <p class="fatwa-text">2.التصوير ثبوتًا أو رسمًا أو نحتًا محرم، خاصة إذا كان بغرض التعبد أو التبرك.</p>
+                <p class="fatwa-text">3.من صور ذوات الأرواح للتسلية أو الزينة حذّر ابن تيمية من ذلك واعتبره من أسباب سخط الله.</p>
+                <p class="fatwa-text">4.التصوير بدعة مُحدثة في بعض صورها، ومن اتبعها فقد خرج عن السنة.</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling)">نسخ الفتوى</button>
+                <button class="copy-btn" onclick="saveItem('فتوى التصوير - ابن تيمية', this.previousElementSibling.textContent)">حفظ الفتوى</button>
+            </div>
+
+            <div class="content-box">
+                <h3>حكم رقية العين</h3>
+                <p class="fatwa-text">قال ابن تيمية: ""الرقية الشرعية سنة ثابتة عن النبي ﷺ، ولها دليل من الكتاب والسنة."</p>
+               <h3>حكمه</h3>
+                <p class="fatwa-text">1.يُستحب أن تكون الرقية بدون دمعة أو كلمات شركية أو بدع</p>
+                <p class="fatwa-text">2.نهي النبي ﷺ عن الرقى التي فيها شرك أو كفر، أو التوسل بغير الله.</p>
+                <p class="fatwa-text">3.الرقية تقوي القلب، وترد العين والحسد إن شاء الله، وهي سبب من أسباب الشفاء.</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling)">نسخ الفتوى</button>
+                <button class="copy-btn" onclick="saveItem('فتوى رقية العين - ابن تيمية', this.previousElementSibling.textContent)">حفظ الفتوى</button>
+            </div>
+
+            <div class="content-box">
+                <h3>حكم الاحتفال بالمولد النبوي</h3>
+                <p class="fatwa-text">قال ابن تيمية: "الاحتفال بالمولد بدعة، لم يرد فيها شيء من الشرع، ولا ينبغي للمسلم أن يشارك في هذه البدع التي أحدثها الناس".</p>
+               <h3>حكمه</h3>
+                <p class="fatwa-text">1.الاحتفال بالمولد يشمل أفعالًا لم تكن من السنة مثل الإنشاد، إضاءة الشموع، التجمعات الخاصة، والموائد.</p>
+                <p class="fatwa-text">2.مثل هذه الأمور تُعدّ من طرق البدع التي تفرق الأمة وتبعد الناس عن التوحيد الصحيح.</p>
+                <p class="fatwa-text">3.الاحتفال بالمولد ليس من التكاليف الشرعية ولا من وسائل التقرب المشروعة.</p>
+                <p class="fatwa-text">4.ابن تيمية نصح بالتمسك بما جاء في الكتاب والسنة بفهم السلف، وترك المحدثات.</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling)">نسخ الفتوى</button>
+                <button class="copy-btn" onclick="saveItem('فتوى الاحتفال بالمولد النبوي - ابن تيمية', this.previousElementSibling.textContent)">حفظ الفتوى</button>
+            </div>
+
+            <div class="content-box">
+                <h3>حكم النظر إلى النساء الأجنبيات</h3>
+                <p class="fatwa-text">قال ابن تيمية: "النظر إلى ما يحرم النظر إليه من النساء الأجنبيات محرّم، ويعد من أسباب الفساد في القلوب واشتداد الهوى، وعلى المسلم اجتنابه".</p>
+                <h3>حكمه</h3>
+                <p class="fatwa-text">1.النظر المحرم إذا أدى إلى الشهوة أو الفتنة فهو أعظم وزرًا.</p>
+                <p class="fatwa-text">2.التحكم بالنظر واجب على المسلم، لأن العين أول عضو تُحاسب عليه يوم القيامة.</p>
+                <p class="fatwa-text">3.من تجرأ على النظر بغير حاجة، فقد ارتكب معصية ويجب عليه التوبة.</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling)">نسخ الفتوى</button>
+                <button class="copy-btn" onclick="saveItem('فتوى النظر إلى النساء - ابن تيمية', this.previousElementSibling.textContent)">حفظ الفتوى</button>
+            </div>
+
+            <div class="content-box">
+                <h3>حكم ترك الصلاة</h3>
+                <p class="fatwa-text">قال ابن تيمية: "ترك الصلاة عمداً يعد كفراً، ومن ترك الصلاة لا ينظر إليه كمسلم حتى يرجع إليها".</p>
+               <h3>حكمه</h3>
+                <p class="fatwa-text">1.الصلاة فرض عين على كل مسلم ومسلمة عاقل بالغ.</p>
+                <p class="fatwa-text">2.التهاون في الصلاة يؤدي إلى إضعاف الدين وفساد القلب.</p>
+                <p class="fatwa-text">3.التوبة النصوح واجبة على من ترك الصلاة، والإتيان بها فوراً.</p>
+                <p class="fatwa-text">4.ترك الصلاة قد يخرج الإنسان من الملة عند جمهور العلماء ومنهم ابن تيمية.</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling)">نسخ الفتوى</button>
+                <button class="copy-btn" onclick="saveItem('فتوى ترك الصلاة - ابن تيمية', this.previousElementSibling.textContent)">حفظ الفتوى</button>
+            </div>
+
+            <div class="content-box">
+                <h3>حكم الغناء والموسيقى</h3>
+                <p class="fatwa-text">قال ابن تيمية: "الغناء المخل بالآداب ومصحوب بالمحرمات محرم، أما الغناء الذي لا يصحبه محرّمات فهو مكروه أو جائز بحسب الظروف". </p>
+                <h3>حكمه</h3>
+                <p class="fatwa-text">1.الغناء المحرم هو ما فيه كلمات فاحشة أو يدعو إلى المحرمات، أو يصاحبه تحريك الأعضاء بطريقة تثير الشهوة.</p>
+                <p class="fatwa-text">2.الموسيقى التي تُلهي عن ذكر الله وتدعو إلى الفساد محرمة.</p>
+                <p class="fatwa-text">3.الطبل وبعض آلات الموسيقى في حالة مصاحبتها للغناء الفاسد تُحرّم.</p>
+                <p class="fatwa-text">4.الغناء العذب الطيب، بدون معصية، في حدود المباح لا بأس به، ولكن لا يلهي عن واجبات الدين.</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling)">نسخ الفتوى</button>
+                <button class="copy-btn" onclick="saveItem('فتوى الغناء والموسيقى - ابن تيمية', this.previousElementSibling.textContent)">حفظ الفتوى</button>
+            </div>
+
+            <div class="content-box">
+                <h3>حكم الزواج من غير المسلم</h3>
+                <p class="fatwa-text">قال ابن تيمية: "يجوز للمسلم أن يتزوج من كتابية إن كانت عفيفة، ولا يجوز الزواج من غير ذوات الكتاب". </p>
+                <h3>حكمه</h3>
+                <p class="fatwa-text">1.المرأة المسلمة لا يجوز لها الزواج إلا من مسلم فقط.</p>
+                <p class="fatwa-text">2.الزواج من غير المسلم محرم على المسلم المسلم.</p>
+                <p class="fatwa-text">3.الزواج من غير المسلم قد يؤدي إلى فتنة في الدين وربما إلى الانحراف.</p>
+                <p class="fatwa-text">4.الرجل المسلم يجوز له الزواج من امرأة أهل الكتاب (يهودية أو نصارية) بشرط أن تكون ملتزمة بالشريعة، لكن العلماء يحذرون من ذلك كثيرًا.</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling)">نسخ الفتوى</button>
+                <button class="copy-btn" onclick="saveItem('فتوى الزواج من غير المسلمين - ابن تيمية', this.previousElementSibling.textContent)">حفظ الفتوى</button>
+            </div>
+
+            <div class="content-box">
+                <h3>حكم التبرج والسفور</h3>
+                <p class="fatwa-text">قال ابن تيمية: "تبرج النساء وسفورهن من أعظم المنكرات، وهو من أسباب انتشار الفاحشة في المجتمع، ويجب على ولي الأمر منعه"</p>
+                <h3>حكمه</h3>
+                <p class="fatwa-text">1.السفور (كشف الوجه أو الشعر أو أجزاء من الجسد) أمام الأجانب منهي عنه، ويُعتبر من وسائل الفتنة.</p>
+                <p class="fatwa-text">2.المرأة مأمورة بالستر الكامل عن الرجال الأجانب، وهذا من أعظم أوامر الشريعة في حفظ الأعراض.</p>
+                <p class="fatwa-text">3.التبرج حرام باتفاق العلماء، وهو أن تُظهر المرأة زينتها أو شيئًا من بدنها لغير محارمها.</p>
+                
+                <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling)">نسخ الفتوى</button>
+                <button class="copy-btn" onclick="saveItem('فتوى التبرج والسفور - ابن تيمية', this.previousElementSibling.textContent)">حفظ الفتوى</button>
+            </div>
+
+            <div class="content-box">
+                <h3>حكم الحجاب الشرعي</h3>
+                <p class="fatwa-text">قال ابن تيمية: "الحجاب فرض على كل مسلمة، ويجب أن يكون ساتراً لجميع بدن المرأة عدا الوجه والكفين عند بعض العلماء". </p>
+                <h3>حكمه</h3>
+                <p class="fatwa-text">1.الحجاب واجب على كل امرأة مسلمة أمام الرجال الأجانب.</p>
+                <p class="fatwa-text">2.يجب ستر جميع بدن المرأة، بما في ذلك:
+الوجه
+الكفان
+وذلك في حال الخوف من الفتنة أو إذا كانت المرأة جميلة.</p>
+                <p class="fatwa-text">3.الزينة الظاهرة فقط يجوز إبداؤها، وهي:
+الثياب الظاهرة (كالعباءة أو الجلباب)، وليس الوجه أو الكفين.</p>
+                <p class="fatwa-text">4.الخروج بدون جلباب لا يجوز؛ كما استدل بحديث أم عطية أن المرأة لا تخرج حتى تلبس جلبابًا يغطيها.</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling)">نسخ الفتوى</button>
+                <button class="copy-btn" onclick="saveItem('فتوى الحجاب الشرعي - ابن تيمية', this.previousElementSibling.textContent)">حفظ الفتوى</button>
+            </div>
+
+            <div class="content-box">
+                <h3>حكم الاختلاط بين الرجال والنساء</h3>
+                <p class="fatwa-text">قال ابن تيمية: "الاختلاط بين الرجال والنساء الأجنبيات محرم، وهو من أسباب الوقوع في الفتنة، ويجب على المسلمين اجتنابه.</p>
+               <h3>حكمه</h3>
+                <p class="fatwa-text">1.الاختلاط سبب للوقوع في المعاصي، وهو مقدمة للزنا؛ ولذلك نهى الإسلام عنه.</p>
+                <p class="fatwa-text">2.ي المساجد:
+شرع النبي ﷺ فصل صفوف النساء عن الرجال.
+النساء كان لهن باب خاص لا يدخل منه الرجال.
+قال ابن تيمية: “هذا كله لأن الاجتماع في الدين يجب أن يكون منضبطًا، وليس كما يحدث في الاختلاط المذموم”.</p>
+                <p class="fatwa-text">3.لا يجوز للمرأة الجلوس مع الرجال الأجانب إلا لحاجة شرعية، مع التزام:</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling)">نسخ الفتوى</button>
+                <button class="copy-btn" onclick="saveItem('فتوى الاختلاط بين الرجال والنساء - ابن تيمية', this.previousElementSibling.textContent)">حفظ الفتوى</button>
+            </div>
+
+            <div class="content-box">
+                <h3>حكم العمل في البنوك الربوية</h3>
+                <p class="fatwa-text">قال ابن تيمية: "العمل في البنوك الربوية محرم، لأنه إعانة على الإثم والعدوان، ويجب على المسلم أن يبتعد عن كل ما يتعلق بالربا"</p>
+               <h3>حكمه</h3>
+                <p class="fatwa-text">1.الربا محرم في الإسلام:
+ابن تيمية وغيره من العلماء يعتبرون الربا محرمًا تحريماً قاطعًا بنصوص القرآن والسنة.
+في كتابه مجموع الفتاوى، أشار ابن تيمية إلى أن الربا من أعظم الكبائر، وأنه محرّم في جميع صوره (سواء ربا الفضل أو ربا النسيئة).</p>
+                <p class="fatwa-text">2.العمل في البنوك الربوية يعين على الربا:
+ابن تيمية يرى أن من يعمل في مؤسسة تمارس الربا، سواء كان في المحاسبة أو في أي نشاط مرتبط بالربا، فإنه مساهم بشكل غير مباشر في محرم شرعي.
+قد يعذر الشخص في حال كان مضطرا، ولكن في حال كان الاختيار متاحًا، يكون العمل في البنوك الربوية محرمًا.</p>
+                <p class="fatwa-text">3.لتعامل مع المال الربوي محرم:
+التعامل بالربا، مثل إقراض المال بفائدة أو قبول قرض بفائدة، هو حرام شرعًا.
+العمل في البنوك الربوية يعني التعامل مع أموال ربوية، وهو ما يجعل العمل في هذه البنوك محرمًا.
+</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling)">نسخ الفتوى</button>
+                <button class="copy-btn" onclick="saveItem('فتوى العمل في البنوك الربوية - ابن تيمية', this.previousElementSibling.textContent)">حفظ الفتوى</button>
+            </div>
+
+            <div class="content-box">
+                <h3>حكم التصويت للكفار في الانتخابات</h3>
+                <p class="fatwa-text">قال ابن تيمية: "لا يجوز للمسلم أن ينصر الكفار أو يعينهم على المسلمين، والتزكية لهم نوع من النصرة المحرمة"</p>
+                <h3>حكمه</h3>
+                <p class="fatwa-text">1.المشاركة في الانتخابات التي تجرى تحت أنظمة كافرة قد تكون محرمّة إذا كانت تساهم في تعزيز سلطات الكفار أو تطبيق سياسات معادية للإسلام.</p>
+                <p class="fatwa-text">2.إذا كانت الانتخابات يمكن أن تُحقق مصلحة للمسلمين أو تخفف من الظلم دون تمكين للكفر، قد يرى بعض العلماء أنه يمكن المشاركة بشرط الحذر.</p>
+                <p class="fatwa-text">3.التصويت لصالح الكفار أو الأنظمة التي تروج للكفر يُعتبر من التعاون على الإثم وهو محرم.</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling)">نسخ الفتوى</button>
+                <button class="copy-btn" onclick="saveItem('فتوى التصويت للكفار في الانتخابات - ابن تيمية', this.previousElementSibling.textContent)">حفظ الفتوى</button>
+            </div>
+
+            <div class="content-box">
+                <h3>حكم تقليد الكفار في أعيادهم</h3>
+                <p class="fatwa-text">قال ابن تيمية: "تقليد الكفار في أعيادهم وعاداتهم محرم، وهو من أسباب محبة الكفار وموالاتهم، وقد نهى النبي صلى الله عليه وسلم عن ذلك"</p>
+               <h3>حكمه</h3>
+                <p class="fatwa-text">1.التشبه بالكفار محرم
+في الحديث الصحيح عن النبي ﷺ:
+"من تشبه بقوم فهو منهم" (رواه أبو داود).</p>
+                <p class="fatwa-text">2.تقليد الكفار في أعيادهم يعد حرامًا في الإسلام إذا كان يتضمن الشعائر الدينية أو الطقوس المعتقدية للكفار.</p>
+                <p class="fatwa-text">3.لاحتفال بمناسبات غير دينية قد يكون موضع خلاف بين العلماء، ولكن يبقى المسلم حريصًا على الحفاظ على هويته الإسلامية وعدم تمييعها.</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling)">نسخ الفتوى</button>
+                <button class="copy-btn" onclick="saveItem('فتوى تقليد الكفار في أعيادهم - ابن تيمية', this.previousElementSibling.textContent)">حفظ الفتوى</button>
+            </div>
+
+            <div class="content-box">
+                <h3>حكم الصلاة خلف المبتدع</h3>
+                <p class="fatwa-text">سئل شيخ الإسلام ابن تيمية رحمه الله عن الصلاة خلف المبتدع، فأجاب: "الصلاة خلف المبتدع صحيحة إذا كان بدعته لا تخرجه عن الإسلام، ولكن الأولى للمسلم أن يصلي خلف الإمام العدل السني، فإن صلى خلف المبتدع لعذر أو لغيره، فصلاته صحيحة، ولكن لا يتخذ ذلك عادة"</p>
+                <h3>حكمه</h3>
+                <p class="fatwa-text">1.الصلاة خلف المبتدع تكون محرمّة إذا كانت بدعته كبيرة ومخالفة للشرع بشكل جوهري، مثل بدعة الرافضة أو المعتزلة في مسائل أساسية.</p>
+                <p class="fatwa-text">2.يُفضل تجنب الصلاة خلف المبتدع، خاصة إذا كانت بدعته تؤدي إلى تحريف العقيدة أو العبادات، ويمكن الصلاة في جماعة أخرى إذا كانت هناك جماعة أخرى.</p>
+                <p class="fatwa-text">3.التعاون مع المبتدع أو إعانته في نشر بدعته يجب أن يكون محظورًا في جميع الأحوال.</p>
+               
+                <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling)">نسخ الفتوى</button>
+                <button class="copy-btn" onclick="saveItem('فتوى الصلاة خلف المبتدع - ابن تيمية', this.previousElementSibling.textContent)">حفظ الفتوى</button>
+            </div>
+
+            <div class="content-box">
+                <h3>حكم زيارة القبور</h3>
+                <p class="fatwa-text">قال ابن تيمية: "زيارة القبور من الأمور المشروعة للرجال والنساء، ولكن بشرط ألا يكون فيها بدع كالاستغاثة بالموتى أو دعائهم من دون الله، فإن ذلك شرك أكبر. والزيارة المشروعة هي للاعتبار والاتعاظ والدعاء للميت، كما جاء في الحديث: "زوروا القبور فإنها تذكركم الآخرة"</p>
+                <h3>حكمه</h3>
+                <p class="fatwa-text">1.زيارة القبور مشروعة في الإسلام:
+
+زيارة القبور مستحبة في الإسلام، وذلك لأنها تذكر الإنسان بالموت وتحثه على الآخرة.
+
+ورد عن النبي ﷺ أنه قال:
+
+"زوروا القبور فإنها تذكركم الآخرة" (رواه مسلم).</p>
+                <p class="fatwa-text">2.النية الصحيحة عند زيارة القبور:
+
+النية الأساسية لزيارة القبور يجب أن تكون التذكير بالموت والدعاء للميت، وليس لاعتقادات غير مشروعة، مثل طلب الحاجات أو الاستغاثة بالميت.
+
+ابن تيمية وغيره من العلماء أكدوا على أن زيارة القبور يجب أن تكون للذكر والدعاء، ولا يجوز أن تكون للتقرب إلى الميت أو الاعتقاد بقدرته على منح النعم أو دفع الضر.</p>
+                <p class="fatwa-text">3.يجب تجنب الاستغاثة بالميت أو الاعتقاد بقدرة الميت على تحقيق الحاجات، لأن ذلك يتنافى مع التوحيد و العقيدة الإسلامية.</p>
+                <p class="fatwa-text">4.النساء يمكنهن زيارة القبور بشرط أن لا يكون ذلك مخالفًا للآداب الإسلامية مثل التبرج أو الاختلاط.</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling)">نسخ الفتوى</button>
+                <button class="copy-btn" onclick="saveItem('فتوى زيارة القبور - ابن تيمية', this.previousElementSibling.textContent)">حفظ الفتوى</button>
+            </div>
+
+            <div class="content-box">
+                <h3>حكم التوسل بالأنبياء والصالحين</h3>
+                <p class="fatwa-text">قال ابن تيمية: "التوسل بالأنبياء والصالحين بعد موتهم بدعة لم يفعلها السلف، والتوسل المشروع هو التوسل بأسماء الله وصفاته أو بالأعمال الصالحة"</p>
+                <h3>حكمه</h3>
+                <p class="fatwa-text">1التوسل بالله سبحانه وتعالى:
+
+في الإسلام، يُشترط أن يكون التوسل موجهًا إلى الله تعالى وحده. التوسل بالأسماء الحسنى أو بأفعاله أو بصفاته هو شرك أصغر أو شرك أكبر إذا كان على وجه العبادة أو كان يُفضي إلى الشرك..</p>
+                <p class="fatwa-text">2.توسل بالنبي ﷺ أو الصالحين:
+
+التوسل بالأنبياء أو الصالحين في الإسلام لم يكن مجازًا إلا إذا كان التوسل بالله من خلالهم، كما في قول الصحابة:
+
+"اللهم إنا نسألك بحق نبيك، أو بحق العمل الصالح".
+ولكن هذا التوسل غير جائز إذا كان يعتقد أن هؤلاء الأنبياء أو الصالحين يملكون قدرة على تحقيق الحاجات أو التدخل في الكون دون إذن الله.</p>
+                <p class="fatwa-text">3.التوسل بالعمل الصالح أو بحب النبي ﷺ هو جائز، بشرط أن يبقى التوسل بالله وحده في النهاية.</p>
+               
+                <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling)">نسخ الفتوى</button>
+                <button class="copy-btn" onclick="saveItem('فتوى التوسل بالأنبياء والصالحين - ابن تيمية', this.previousElementSibling.textContent)">حفظ الفتوى</button>
+            </div>
+
+            <div class="content-box">
+                <h3>حكم الاستغاثة بغير الله</h3>
+                <p class="fatwa-text">قال ابن تيمية: "الاستغاثة بغير الله من الأموات أو الغائبين شرك أكبر، لا يجوز لمسلم أن يفعله، والاستغاثة لا تكون إلا بالله وحده"</p>
+                <h3>حكمه</h3>
+                <p class="fatwa-text">1.الاستغاثة بغير الله شرك:</p>
+                <p class="fatwa-text">2.الاستغاثة بغير الله في الأموات:
+الاستغاثة بالأنبياء أو الصالحين أو الأولياء بعد وفاتهم لا يجوز شرعًا، لكونهم أمواتًا لا يملكون القدرة على التصرف في الكون.</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling)">نسخ الفتوى</button>
+                <button class="copy-btn" onclick="saveItem('فتوى الاستغاثة بغير الله - ابن تيمية', this.previousElementSibling.textContent)">حفظ الفتوى</button>
+            </div>
+
+            <div class="content-box">
+                <h3>حكم الاحتفال بعيد الميلاد</h3>
+                <p class="fatwa-text">قال ابن تيمية: "الاحتفال بأعياد الميلاد بدعة لم يعرفها السلف الصالح، وهي من تقليد الكفار وعاداتهم التي نهينا عنها"</p>
+               <h3>حكمه</h3>
+                <p class="fatwa-text">1.لاحتفال بعيد الميلاد ليس من الدين الإسلامي:
+ابن تيمية وغيره من العلماء يرون أن الأعياد في الإسلام هي عيد الفطر و عيد الأضحى، كما ثبت في الأحاديث الصحيحة.</p>
+                <p class="fatwa-text">2.الاحتفال بالمناسبات غير الإسلامية محرم:
+الاحتفال بعيد الميلاد (خصوصًا إذا كان يتعلق بميلاد شخص غير النبي ﷺ) يُعتبر من الممارسات الدينية التي لا علاقة لها بالإسلام.</p>
+                <p class="fatwa-text">3.لتشبه بالكفار:
+التشبه بالكفار في أعيادهم أو احتفالاتهم يُعد محرّمًا شرعًا، كما جاء في الحديث الصحيح: "من تشبه بقوم فهو منهم".</p>
+                <p class="fatwa-text">4.لبدعة في الدين:
+ابن تيمية كان يرفض البدع، خاصة في الأمور الدينية مثل الاحتفال بميلاد الأنبياء أو الأعياد التي لم ترد عن النبي ﷺ.
+الاحتفال بعيد الميلاد يُعتبر بدعة دينية لا أصل لها في الشريعة.</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling)">نسخ الفتوى</button>
+                <button class="copy-btn" onclick="saveItem('فتوى الاحتفال بعيد الميلاد - ابن تيمية', this.previousElementSibling.textContent)">حفظ الفتوى</button>
+            </div>
+
+        
+        </div>
+        
+        <!-- الأدعية المأثورة - 30 دعاء -->
+        <div class="content-section" id="dua-section">
+            <div class="section-header">
+                <h2><i class="fas fa-hands-praying"></i> الأدعية المأثورة</h2>
+            </div>
+            
+            <a href="#" class="back-button" onclick="showMainGrid()"><i class="fas fa-arrow-left"></i> العودة</a>
+            
+            <div class="content-box">
+                <h3>دعاء الكرب</h3>
+                <p class="dua-text">عن ابن عباس رضي الله عنهما قال: كان النبي صلى الله عليه وسلم يدعو عند الكرب: "لا إله إلا الله العظيم الحليم، لا إله إلا الله رب العرش العظيم، لا إله إلا الله رب السماوات ورب الأرض ورب العرش الكريم". (متفق عليه)</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling)">نسخ الدعاء</button>
+                <button class="copy-btn" onclick="saveItem('دعاء الكرب', this.previousElementSibling.textContent)">حفظ الدعاء</button>
+            </div>
+            
+            <div class="content-box">
+                <h3>دعاء دخول المنزل</h3>
+                <p class="dua-text">عن جابر رضي الله عنه قال: سمعت رسول الله صلى الله عليه وسلم يقول: "إذا دخل الرجل بيته فذكر الله عند دخوله وعند طعامه قال الشيطان: لا مبيت لكم ولا عشاء، وإذا دخل فلم يذكر الله عند دخوله قال الشيطان: أدركتم المبيت، وإذا لم يذكر الله عند طعامه قال: أدركتم المبيت والعشاء". (رواه مسلم)</p>
+                <p>وكان من دعائه صلى الله عليه وسلم عند دخول المنزل: "بسم الله ولجنا، وبسم الله خرجنا، وعلى ربنا توكلنا". ثم ليسلم على أهله.</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling.previousElementSibling)">نسخ الدعاء</button>
+                <button class="copy-btn" onclick="saveItem('دعاء دخول المنزل', this.previousElementSibling.previousElementSibling.textContent)">حفظ الدعاء</button>
+            </div>
+
+            <div class="content-box">
+                <h3>دعاء طلب الرحمة</h3>
+                <p class="dua-text">اللهم رحمتك أرجو فلا تكلني إلى نفسي طرفة عين وأصلح لي شأني كله</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling)">نسخ الدعاء</button>
+                <button class="copy-btn" onclick="saveItem('دعاء طلب الرحمة', this.previousElementSibling.textContent)">حفظ الدعاء</button>
+            </div>
+
+            <div class="content-box">
+                <h3>دعاء الثبات</h3>
+                <p class="dua-text">ربنا لا تزغ قلوبنا بعد إذ هديتنا وهب لنا من لدنك رحمة إنك أنت الوهاب</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling)">نسخ الدعاء</button>
+                <button class="copy-btn" onclick="saveItem('دعاء الثبات', this.previousElementSibling.textContent)">حفظ الدعاء</button>
+            </div>
+
+            <div class="content-box">
+                <h3>دعاء الشفاء</h3>
+                <p class="dua-text">اللهم رب الناس أذهب البأس اشف أنت الشافي لا شفاء إلا شفاؤك شفاء لا يغادر سقما</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling)">نسخ الدعاء</button>
+                <button class="copy-btn" onclick="saveItem('دعاء الشفاء', this.previousElementSibling.textContent)">حفظ الدعاء</button>
+            </div>
+
+            <div class="content-box">
+                <h3>دعاء الهم والحزن</h3>
+                <p class="dua-text">اللهم إني عبدك ابن عبدك ابن أمتك ناصيتي بيدك ماض في حكمك عدل في قضاؤك أسألك بكل اسم هو لك أن تجعل القرآن ربيع قلبي ونور صدري وجلاء حزني وذهاب همي</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling)">نسخ الدعاء</button>
+                <button class="copy-btn" onclick="saveItem('دعاء الهم والحزن', this.previousElementSibling.textContent)">حفظ الدعاء</button>
+            </div>
+
+            <div class="content-box">
+                <h3>دعاء التوفيق</h3>
+                <p class="dua-text">اللهم اجعلني من الذين يستمعون القول فيتبعون أحسنه</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling)">نسخ الدعاء</button>
+                <button class="copy-btn" onclick="saveItem('دعاء التوفيق', this.previousElementSibling.textContent)">حفظ الدعاء</button>
+            </div>
+
+            <div class="content-box">
+                <h3>دعاء طلب العلم</h3>
+                <p class="dua-text">اللهم علمني ما ينفعني وانفعني بما علمتني وزدني علما</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling)">نسخ الدعاء</button>
+                <button class="copy-btn" onclick="saveItem('دعاء طلب العلم', this.previousElementSibling.textContent)">حفظ الدعاء</button>
+            </div>
+
+            <div class="content-box">
+                <h3>دعاء الصبر</h3>
+                <p class="dua-text">اللهم اجبر قلبي على الصبر وثبتني على دينك وارزقني رضاك</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling)">نسخ الدعاء</button>
+                <button class="copy-btn" onclick="saveItem('دعاء الصبر', this.previousElementSibling.textContent)">حفظ الدعاء</button>
+            </div>
+
+            <div class="content-box">
+                <h3>دعاء المغفرة</h3>
+                <p class="dua-text">اللهم اغفر لي وارحمني وعافني وارزقني</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling)">نسخ الدعاء</button>
+                <button class="copy-btn" onclick="saveItem('دعاء المغفرة', this.previousElementSibling.textContent)">حفظ الدعاء</button>
+            </div>
+
+            <div class="content-box">
+                <h3>دعاء الحماية</h3>
+                <p class="dua-text">اللهم احفظني من بين يدي ومن خلفي وعن يميني وعن شمالي ومن فوقي وأعوذ بعظمتك أن أُغتال من تحتي</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling)">نسخ الدعاء</button>
+                <button class="copy-btn" onclick="saveItem('دعاء الحماية', this.previousElementSibling.textContent)">حفظ الدعاء</button>
+            </div>
+
+            <div class="content-box">
+                <h3>دعاء التوبة</h3>
+                <p class="dua-text">اللهم إني أسألك التوبة من كل ذنب والتعوذ منك من كل سوء</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling)">نسخ الدعاء</button>
+                <button class="copy-btn" onclick="saveItem('دعاء التوبة', this.previousElementSibling.textContent)">حفظ الدعاء</button>
+            </div>
+
+            <div class="content-box">
+                <h3>دعاء طلب الهداية</h3>
+                <p class="dua-text">اللهم اهدني وسدد خطاي وارزقني فهم الدين والعمل به</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling)">نسخ الدعاء</button>
+                <button class="copy-btn" onclick="saveItem('دعاء طلب الهداية', this.previousElementSibling.textContent)">حفظ الدعاء</button>
+            </div>
+
+            <div class="content-box">
+                <h3>دعاء القناعة</h3>
+                <p class="dua-text">اللهم ارزقني القناعة والرضا بما قسمته لي</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling)">نسخ الدعاء</button>
+                <button class="copy-btn" onclick="saveItem('دعاء القناعة', this.previousElementSibling.textContent)">حفظ الدعاء</button>
+            </div>
+
+            <div class="content-box">
+                <h3>دعاء الأمن والسلامة</h3>
+                <p class="dua-text">اللهم اجعل لي من كل هم فرجا ومن كل ضيق مخرجا ومن كل بلاء عافية</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling)">نسخ الدعاء</button>
+                <button class="copy-btn" onclick="saveItem('دعاء الأمن والسلامة', this.previousElementSibling.textContent)">حفظ الدعاء</button>
+            </div>
+
+            <div class="content-box">
+                <h3>دعاء الاستعانة بالله</h3>
+                <p class="dua-text">حسبنا الله ونعم الوكيل عليه توكلنا وإليه ننيب</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling)">نسخ الدعاء</button>
+                <button class="copy-btn" onclick="saveItem('دعاء الاستعانة بالله', this.previousElementSibling.textContent)">حفظ الدعاء</button>
+            </div>
+
+            <div class="content-box">
+                <h3>دعاء الرفق بالآخرين</h3>
+                <p class="dua-text">اللهم اجعلني رحيماً بعبادك كما أنت رحيم</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling)">نسخ الدعاء</button>
+                <button class="copy-btn" onclick="saveItem('دعاء الرفق بالآخرين', this.previousElementSibling.textContent)">حفظ الدعاء</button>
+            </div>
+
+            <div class="content-box">
+                <h3>دعاء العفو</h3>
+                <p class="dua-text">اللهم اجعلني من العافين عن الناس، واجعلني ممن عفوت عنهم</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling)">نسخ الدعاء</button>
+                <button class="copy-btn" onclick="saveItem('دعاء العفو', this.previousElementSibling.textContent)">حفظ الدعاء</button>
+            </div>
+
+            <div class="content-box">
+                <h3>دعاء الصدق في القول والعمل</h3>
+                <p class="dua-text">اللهم اجعلني صادق القول والعمل وأحفظ لساني عن الكذب</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling)">نسخ الدعاء</button>
+                <button class="copy-btn" onclick="saveItem('دعاء الصدق في القول والعمل', this.previousElementSibling.textContent)">حفظ الدعاء</button>
+            </div>
+
+            <div class="content-box">
+                <h3>دعاء طلب التوفيق في الحياة</h3>
+                <p class="dua-text">اللهم بارك لي في عملي وارزقني التوفيق والسداد</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling)">نسخ الدعاء</button>
+                <button class="copy-btn" onclick="saveItem('دعاء طلب التوفيق في الحياة', this.previousElementSibling.textContent)">حفظ الدعاء</button>
+            </div>
+
+            <div class="content-box">
+                <h3>دعاء شكر الله</h3>
+                <p class="dua-text">اللهم لك الحمد على نعمك التي لا تحصى</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling)">نسخ الدعاء</button>
+                <button class="copy-btn" onclick="saveItem('دعاء شكر الله', this.previousElementSibling.textContent)">حفظ الدعاء</button>
+            </div>
+
+            <div class="content-box">
+                <h3>دعاء التوفيق في الدين والدنيا</h3>
+                <p class="dua-text">اللهم اجعل لي في ديني نوراً وفي حياتي سعادة وفي عملي بركة</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling)">نسخ الدعاء</button>
+                <button class="copy-btn" onclick="saveItem('دعاء التوفيق في الدين والدنيا', this.previousElementSibling.textContent)">حفظ الدعاء</button>
+            </div>
+
+            <div class="content-box">
+                <h3>دعاء التوبة والاستغفار</h3>
+                <p class="dua-text">اللهم إني ظلمت نفسي ظلمًا كثيرًا ولا يغفر الذنوب إلا أنت، فاغفر لي مغفرة من عندك وارحمني إنك أنت الغفور الرحيم</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling)">نسخ الدعاء</button>
+                <button class="copy-btn" onclick="saveItem('دعاء التوبة والاستغفار', this.previousElementSibling.textContent)">حفظ الدعاء</button>
+            </div>
+
+            <div class="content-box">
+                <h3>دعاء طلب البركة في المال</h3>
+                <p class="dua-text">اللهم بارك لي في مالي وارزقني من حيث لا أحتسب</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling)">نسخ الدعاء</button>
+                <button class="copy-btn" onclick="saveItem('دعاء طلب البركة في المال', this.previousElementSibling.textContent)">حفظ الدعاء</button>
+            </div>
+
+            <div class="content-box">
+                <h3>دعاء طلب الصحة والعافية</h3>
+                <p class="dua-text">اللهم إني أسألك العافية في الدنيا والآخرة</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling)">نسخ الدعاء</button>
+                <button class="copy-btn" onclick="saveItem('دعاء طلب الصحة والعافية', this.previousElementSibling.textContent)">حفظ الدعاء</button>
+            </div>
+
+            <div class="content-box">
+                <h3>دعاء طلب الرزق الحلال</h3>
+                <p class="dua-text">اللهم اجعل رزقي حلالًا طيبًا مباركًا فيه</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling)">نسخ الدعاء</button>
+                <button class="copy-btn" onclick="saveItem('دعاء طلب الرزق الحلال', this.previousElementSibling.textContent)">حفظ الدعاء</button>
+            </div>
+
+            <div class="content-box">
+                <h3>دعاء طلب الحكمة</h3>
+                <p class="dua-text">اللهم ارزقني الحكمة في كلامي وأفعالي</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling)">نسخ الدعاء</button>
+                <button class="copy-btn" onclick="saveItem('دعاء طلب الحكمة', this.previousElementSibling.textContent)">حفظ الدعاء</button>
+            </div>
+
+            <div class="content-box">
+                <h3>دعاء الاستغناء بالله</h3>
+                <p class="dua-text">اللهم إني أستغني بك عن الناس وأعوذ بك من شر نفسي</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling)">نسخ الدعاء</button>
+                <button class="copy-btn" onclick="saveItem('دعاء الاستغناء بالله', this.previousElementSibling.textContent)">حفظ الدعاء</button>
+            </div>
+
+            <div class="content-box">
+                <h3>دعاء الحفظ من الفتن</h3>
+                <p class="dua-text">اللهم اجعلني من الذين يستمعون القول فيتبعون أحسنه وحفظني من الفتن ما ظهر منها وما بطن</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling)">نسخ الدعاء</button>
+                <button class="copy-btn" onclick="saveItem('دعاء الحفظ من الفتن', this.previousElementSibling.textContent)">حفظ الدعاء</button>
+            </div>
+
+            <div class="content-box">
+                <h3>دعاء الاستعانة في الأمور الصعبة</h3>
+                <p class="dua-text">اللهم اجعل لي من كل ضيق مخرجًا ومن كل هم فرجًا</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling)">نسخ الدعاء</button>
+                <button class="copy-btn" onclick="saveItem('دعاء الاستعانة في الأمور الصعبة', this.previousElementSibling.textContent)">حفظ الدعاء</button>
+            </div>
+
+            <div class="content-box">
+                <h3>دعاء الشكر على النعم</h3>
+                <p class="dua-text">اللهم لك الحمد كما ينبغي لجلال وجهك وعظيم سلطانك</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling)">نسخ الدعاء</button>
+                <button class="copy-btn" onclick="saveItem('دعاء الشكر على النعم', this.previousElementSibling.textContent)">حفظ الدعاء</button>
+            </div>
+
+            <div class="content-box">
+                <h3>دعاء طلب العفو من الذنوب</h3>
+                <p class="dua-text">اللهم إني أسألك العفو والعافية في ديني ودنياي وأهلي ومالي</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling)">نسخ الدعاء</button>
+                <button class="copy-btn" onclick="saveItem('دعاء طلب العفو من الذنوب', this.previousElementSibling.textContent)">حفظ الدعاء</button>
+            </div>
+        </div>
+        
+        <!-- أذكار الصباح والمساء - 30 ذكراً -->
+        <div class="content-section" id="azkar-section">
+            <div class="section-header">
+                <h2><i class="fas fa-sun"></i> أذكار الصباح والمساء</h2>
+            </div>
+            
+            <a href="#" class="back-button" onclick="showMainGrid()"><i class="fas fa-arrow-left"></i> العودة</a>
+            
+            <div class="content-box">
+                <h3>أذكار الصباح الأساسية</h3>
+                <p class="azkar-text">1. أَعُوذُ بِاللهِ مِنْ الشَّيْطَانِ الرَّجِيمِ: "اللّهُ لاَ إِلَـهَ إِلاَّ هُوَ الْحَيُّ الْقَيُّومُ لاَ تَأْخُذُهُ سِنَةٌ وَلاَ نَوْمٌ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الأَرْضِ..." (آية الكرسي)</p>
+                <p class="azkar-text">2. بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ (ثلاث مرات)</p>
+                <p class="azkar-text">3. رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ نَبِيًّا (ثلاث مرات)</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.parentElement)">نسخ الأذكار</button>
+                <button class="copy-btn" onclick="saveItem('أذكار الصباح الأساسية', this.parentElement.textContent)">حفظ الأذكار</button>
+            </div>
+            
+            <div class="content-box">
+                <h3>أذكار الصباح الإضافية</h3>
+                <p class="azkar-text">سبحان الله وبحمده، سبحان الله العظيم (33 مرة)</p>
+                <p class="azkar-text">لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير (10 مرات)</p>
+                <p class="azkar-text">أسأل الله العلي العظيم أن يغفر لي ويرحمني ويرزقني الخير في هذا اليوم</p>
+                <p class="azkar-text">اللهم بك أصبحنا وبك أمسينا وبك نحيا وبك نموت وإليك النشور</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.parentElement)">نسخ الأذكار</button>
+                <button class="copy-btn" onclick="saveItem('أذكار الصباح الإضافية', this.parentElement.textContent)">حفظ الأذكار</button>
+            </div>
+
+            <div class="content-box">
+                <h3>أذكار الصباح الكاملة</h3>
+                <p class="azkar-text">اللهم أنت ربي لا إله إلا أنت خلقتني وأنا عبدك وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شر ما صنعت، أبوء لك بنعمتك علي وأبوء بذنبي فاغفر لي فإنه لا يغفر الذنوب إلا أنت</p>
+                <p class="azkar-text">اللهم إني أصبحت أشهدك وأشهد حملة عرشك وملائكتك وجميع خلقك أنك أنت الله لا إله إلا أنت وحدك لا شريك لك وأن محمدًا عبدك ورسولك</p>
+                <p class="azkar-text">رضيت بالله ربًا، وبالإسلام دينًا، وبمحمد صلى الله عليه وسلم نبيًا</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.parentElement)">نسخ الأذكار</button>
+                <button class="copy-btn" onclick="saveItem('أذكار الصباح الكاملة', this.parentElement.textContent)">حفظ الأذكار</button>
+            </div>
+
+            <div class="content-box">
+                <h3>أذكار المساء الأساسية</h3>
+                <p class="azkar-text">1. أَعُوذُ بِاللهِ مِنْ الشَّيْطَانِ الرَّجِيمِ: "اللّهُ لاَ إِلَـهَ إِلاَّ هُوَ الْحَيُّ الْقَيُّومُ لاَ تَأْخُذُهُ سِنَةٌ وَلاَ نَوْمٌ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الأَرْضِ..." (آية الكرسي)</p>
+                <p class="azkar-text">2. بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ (ثلاث مرات)</p>
+                <p class="azkar-text">3. أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ..." (ذكر المساء الطويل)</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.parentElement)">نسخ الأذكار</button>
+                <button class="copy-btn" onclick="saveItem('أذكار المساء الأساسية', this.parentElement.textContent)">حفظ الأذكار</button>
+            </div>
+
+            <div class="content-box">
+                <h3>أذكار المساء الإضافية</h3>
+                <p class="azkar-text">سبحان الله وبحمده، سبحان الله العظيم (33 مرة)</p>
+                <p class="azkar-text">لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير (10 مرات)</p>
+                <p class="azkar-text">أسأل الله العلي العظيم أن يغفر لي ويرحمني ويحفظني في هذا المساء</p>
+                <p class="azkar-text">اللهم بك أمسينا وبك أصبحنا وبك نحيا وبك نموت وإليك المصير</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.parentElement)">نسخ الأذكار</button>
+                <button class="copy-btn" onclick="saveItem('أذكار المساء الإضافية', this.parentElement.textContent)">حفظ الأذكار</button>
+            </div>
+
+            <div class="content-box">
+                <h3>أذكار المساء الكاملة</h3>
+                <p class="azkar-text">اللهم أنت ربي لا إله إلا أنت خلقتني وأنا عبدك وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شر ما صنعت، أبوء لك بنعمتك علي وأبوء بذنبي فاغفر لي فإنه لا يغفر الذنوب إلا أنت</p>
+                <p class="azkar-text">اللهم إني أمسيت أشهدك وأشهد حملة عرشك وملائكتك وجميع خلقك أنك أنت الله لا إله إلا أنت وحدك لا شريك لك وأن محمدًا عبدك ورسولك</p>
+                <p class="azkar-text">رضيت بالله ربًا، وبالإسلام دينًا، وبمحمد صلى الله عليه وسلم نبيًا</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.parentElement)">نسخ الأذكار</button>
+                <button class="copy-btn" onclick="saveItem('أذكار المساء الكاملة', this.parentElement.textContent)">حفظ الأذكار</button>
+            </div>
+
+            <div class="content-box">
+                <h3>أذكار النوم</h3>
+                <p class="azkar-text">باسمك اللهم أموت وأحيا (عند النوم)</p>
+                <p class="azkar-text">اللهم قني عذابك يوم تبعث عبادك (ثلاث مرات)</p>
+                <p class="azkar-text">اللهم أسلمت نفسي إليك، وفوضت أمري إليك، وألجأت ظهري إليك، رغبة ورهبة إليك، لا ملجأ ولا منجا منك إلا إليك</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.parentElement)">نسخ الأذكار</button>
+                <button class="copy-btn" onclick="saveItem('أذكار النوم', this.parentElement.textContent)">حفظ الأذكار</button>
+            </div>
+
+            <div class="content-box">
+                <h3>أذكار الاستيقاظ من النوم</h3>
+                <p class="azkar-text">الحمد لله الذي أحيانا بعد ما أماتنا وإليه النشور</p>
+                <p class="azkar-text">لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير، سبحان الله، والحمد لله، ولا إله إلا الله، والله أكبر، ولا حول ولا قوة إلا بالله العلي العظيم</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.parentElement)">نسخ الأذكار</button>
+                <button class="copy-btn" onclick="saveItem('أذكار الاستيقاظ من النوم', this.parentElement.textContent)">حفظ الأذكار</button>
+            </div>
+
+            <div class="content-box">
+                <h3>أذكار دخول الخلاء</h3>
+                <p class="azkar-text">بسم الله، اللهم إني أعوذ بك من الخبث والخبائث</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.parentElement)">نسخ الأذكار</button>
+                <button class="copy-btn" onclick="saveItem('أذكار دخول الخلاء', this.parentElement.textContent)">حفظ الأذكار</button>
+            </div>
+
+            <div class="content-box">
+                <h3>أذكار الخروج من الخلاء</h3>
+                <p class="azkar-text">غفرانك، الحمد لله الذي أذهب عني الأذى وعافاني</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.parentElement)">نسخ الأذكار</button>
+                <button class="copy-btn" onclick="saveItem('أذكار الخروج من الخلاء', this.parentElement.textContent)">حفظ الأذكار</button>
+            </div>
+
+            <div class="content-box">
+                <h3>أذكار الوضوء</h3>
+                <p class="azkar-text">بسم الله، أشهد أن لا إله إلا الله وحده لا شريك له، وأشهد أن محمداً عبده ورسوله</p>
+                <p class="azkar-text">اللهم اجعلني من التوابين واجعلني من المتطهرين</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.parentElement)">نسخ الأذكار</button>
+                <button class="copy-btn" onclick="saveItem('أذكار الوضوء', this.parentElement.textContent)">حفظ الأذكار</button>
+            </div>
+
+            <div class="content-box">
+                <h3>أذكار دخول المسجد</h3>
+                <p class="azkar-text">بسم الله، اللهم صل على محمد، اللهم افتح لي أبواب رحمتك</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.parentElement)">نسخ الأذكار</button>
+                <button class="copy-btn" onclick="saveItem('أذكار دخول المسجد', this.parentElement.textContent)">حفظ الأذكار</button>
+            </div>
+
+            <div class="content-box">
+                <h3>أذكار الخروج من المسجد</h3>
+                <p class="azkar-text">بسم الله، اللهم صل على محمد، اللهم إني أسألك من فضلك</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.parentElement)">نسخ الأذكار</button>
+                <button class="copy-btn" onclick="saveItem('أذكار الخروج من المسجد', this.parentElement.textContent)">حفظ الأذكار</button>
+            </div>
+
+            <div class="content-box">
+                <h3>أذكار بعد الأذان</h3>
+                <p class="azkar-text">اللهم رب هذه الدعوة التامة والصلاة القائمة آت محمداً الوسيلة والفضيلة وابعثه مقاماً محموداً الذي وعدته</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.parentElement)">نسخ الأذكار</button>
+                <button class="copy-btn" onclick="saveItem('أذكار بعد الأذان', this.parentElement.textContent)">حفظ الأذكار</button>
+            </div>
+
+            <div class="content-box">
+                <h3>أذكار دخول المنزل</h3>
+                <p class="azkar-text">بسم الله ولجنا، وبسم الله خرجنا، وعلى ربنا توكلنا</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.parentElement)">نسخ الأذكار</button>
+                <button class="copy-btn" onclick="saveItem('أذكار دخول المنزل', this.parentElement.textContent)">حفظ الأذكار</button>
+            </div>
+
+            <div class="content-box">
+                <h3>أذكار الخروج من المنزل</h3>
+                <p class="azkar-text">بسم الله، توكلت على الله، ولا حول ولا قوة إلا بالله</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.parentElement)">نسخ الأذكار</button>
+                <button class="copy-btn" onclick="saveItem('أذكار الخروج من المنزل', this.parentElement.textContent)">حفظ الأذكار</button>
+            </div>
+
+            <div class="content-box">
+                <h3>أذكار ركوب السيارة أو الدابة</h3>
+                <p class="azkar-text">بسم الله، الحمد لله، سبحان الذي سخر لنا هذا وما كنا له مقرنين، وإنا إلى ربنا لمنقلبون</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.parentElement)">نسخ الأذكار</button>
+                <button class="copy-btn" onclick="saveItem('أذكار ركوب السيارة أو الدابة', this.parentElement.textContent)">حفظ الأذكار</button>
+            </div>
+
+            <div class="content-box">
+                <h3>أذكار السفر</h3>
+                <p class="azkar-text">الله أكبر، الله أكبر، الله أكبر، سبحان الذي سخر لنا هذا وما كنا له مقرنين، وإنا إلى ربنا لمنقلبون</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.parentElement)">نسخ الأذكار</button>
+                <button class="copy-btn" onclick="saveItem('أذكار السفر', this.parentElement.textContent)">حفظ الأذكار</button>
+            </div>
+
+            <div class="content-box">
+                <h3>أذكار العطاس</h3>
+                <p class="azkar-text">الحمد لله (بعد العطاس)</p>
+                <p class="azkar-text">يرحمك الله (عند سماع العاطس يحمد الله)</p>
+                <p class="azkar-text">يهديكم الله ويصلح بالكم (رداً على من قال يرحمك الله)</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.parentElement)">نسخ الأذكار</button>
+                <button class="copy-btn" onclick="saveItem('أذكار العطاس', this.parentElement.textContent)">حفظ الأذكار</button>
+            </div>
+
+            <div class="content-box">
+                <h3>أذكار الطعام</h3>
+                <p class="azkar-text">بسم الله (عند البدء بالأكل)</p>
+                <p class="azkar-text">بسم الله في أوله وآخره (إذا نسي التسمية في الأول)</p>
+                <p class="azkar-text">الحمد لله الذي أطعمني هذا ورزقنيه من غير حول مني ولا قوة</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.parentElement)">نسخ الأذكار</button>
+                <button class="copy-btn" onclick="saveItem('أذكار الطعام', this.parentElement.textContent)">حفظ الأذكار</button>
+            </div>
+
+            <div class="content-box">
+                <h3>أذكار الشرب</h3>
+                <p class="azkar-text">بسم الله (عند الشرب)</p>
+                <p class="azkar-text">الحمد لله (بعد الانتهاء من الشرب)</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.parentElement)">نسخ الأذكار</button>
+                <button class="copy-btn" onclick="saveItem('أذكار الشرب', this.parentElement.textContent)">حفظ الأذكار</button>
+            </div>
+
+            <div class="content-box">
+                <h3>أذكار لبس الثوب الجديد</h3>
+                <p class="azkar-text">اللهم لك الحمد أنت كسوتنيه، أسألك خيره وخير ما صنع له، وأعوذ بك من شره وشر ما صنع له</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.parentElement)">نسخ الأذكار</button>
+                <button class="copy-btn" onclick="saveItem('أذكار لبس الثوب الجديد', this.parentElement.textContent)">حفظ الأذكار</button>
+            </div>
+
+            <div class="content-box">
+                <h3>أذكار النظر في المرآة</h3>
+                <p class="azkar-text">اللهم كما حسنت خلقي فحسن خلقي</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.parentElement)">نسخ الأذكار</button>
+                <button class="copy-btn" onclick="saveItem('أذكار النظر في المرآة', this.parentElement.textContent)">حفظ الأذكار</button>
+            </div>
+
+            <div class="content-box">
+                <h3>أذكار سماع الرعد</h3>
+                <p class="azkar-text">سبحان الذي يسبح الرعد بحمده والملائكة من خيفته</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.parentElement)">نسخ الأذكار</button>
+                <button class="copy-btn" onclick="saveItem('أذكار سماع الرعد', this.parentElement.textContent)">حفظ الأذكار</button>
+            </div>
+
+            <div class="content-box">
+                <h3>أذكار الريح</h3>
+                <p class="azkar-text">اللهم إني أسألك خيرها وخير ما فيها وخير ما أرسلت به، وأعوذ بك من شرها وشر ما فيها وشر ما أرسلت به</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.parentElement)">نسخ الأذكار</button>
+                <button class="copy-btn" onclick="saveItem('أذكار الريح', this.parentElement.textContent)">حفظ الأذكار</button>
+            </div>
+
+            <div class="content-box">
+                <h3>أذكار المطر</h3>
+                <p class="azkar-text">اللهم صيباً نافعاً</p>
+                <p class="azkar-text">مطرنا بفضل الله ورحمته</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.parentElement)">نسخ الأذكار</button>
+                <button class="copy-btn" onclick="saveItem('أذكار المطر', this.parentElement.textContent)">حفظ الأذكار</button>
+            </div>
+
+            <div class="content-box">
+                <h3>أذكار زيارة المريض</h3>
+                <p class="azkar-text">لا بأس طهور إن شاء الله</p>
+                <p class="azkar-text">أسأل الله العظيم رب العرش العظيم أن يشفيك (سبع مرات)</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.parentElement)">نسخ الأذكار</button>
+                <button class="copy-btn" onclick="saveItem('أذكار زيارة المريض', this.parentElement.textContent)">حفظ الأذكار</button>
+            </div>
+
+            <div class="content-box">
+                <h3>أذكار عيادة المريض</h3>
+                <p class="azkar-text">اللهم رب الناس، أذهب البأس، اشف أنت الشافي، لا شفاء إلا شفاؤك، شفاء لا يغادر سقماً</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.parentElement)">نسخ الأذكار</button>
+                <button class="copy-btn" onclick="saveItem('أذكار عيادة المريض', this.parentElement.textContent)">حفظ الأذكار</button>
+            </div>
+
+            <div class="content-box">
+                <h3>أذكار التعزية</h3>
+                <p class="azkar-text">إن لله ما أخذ وله ما أعطى، وكل شيء عنده بأجل مسمى، فلتصبر ولتحتسب</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.parentElement)">نسخ الأذكار</button>
+                <button class="copy-btn" onclick="saveItem('أذكار التعزية', this.parentElement.textContent)">حفظ الأذكار</button>
+            </div>
+
+            <div class="content-box">
+                <h3>أذكار دخول المقابر</h3>
+                <p class="azkar-text">السلام عليكم دار قوم مؤمنين، وإنا إن شاء الله بكم لاحقون</p>
+                <button class="copy-btn" onclick="copyToClipboard(this.parentElement)">نسخ الأذكار</button>
+                <button class="copy-btn" onclick="saveItem('أذكار دخول المقابر', this.parentElement.textContent)">حفظ الأذكار</button>
+            </div>
+        </div>
+        
+        <!-- منطقة الحفظ -->
+        <div class="saved-items" id="savedItems">
+            <h3><i class="fas fa-bookmark"></i> العناصر المحفوظة</h3>
+            <div id="savedItemsList"></div>
+            <button class="clear-btn" onclick="clearSavedItems()"><i class="fas fa-trash"></i> مسح الكل</button>
+        </div>
+    </main>
+    
+    <footer>
+        <div class="container">
+            <p>جميع الحقوق محفوظة &copy; 2023 موقع سبيل الحق</p>
+            <p>للدعوة إلى دين الإسلام الحق وفق الكتاب والسنة بفهم سلف الأمة</p>
+            <p>جميع الحقوق محفوظة &copy; 2025 تم عمل الموقع بواسطه المبرمج الفرات عيسى</p>
+        </div>
+    </footer>
+    
+
+
+
+    <script>
+        // تبديل الوضع الليلي
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+        
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('dark-mode');
+            
+            if (body.classList.contains('dark-mode')) {
+                themeToggle.innerHTML = '<i class="fas fa-sun"></i> الوضع النهاري';
+            } else {
+                themeToggle.innerHTML = '<i class="fas fa-moon"></i> الوضع الليلي';
+            }
+        });
+        
+        // إظهار وإخفاء الأقسام
+        const iconCards = document.querySelectorAll('.icon-card');
+        const contentSections = document.querySelectorAll('.content-section');
+        const mainGrid = document.getElementById('mainGrid');
+        
+        iconCards.forEach(card => {
+            card.addEventListener('click', () => {
+                const sectionId = card.getAttribute('data-section') + '-section';
+                mainGrid.style.display = 'none';
+                
+                contentSections.forEach(section => {
+                    section.classList.remove('active');
+                    section.style.display = 'none';
+                });
+                
+                const activeSection = document.getElementById(sectionId);
+                activeSection.classList.add('active');
+                activeSection.style.display = 'block';
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+        
+        function showMainGrid() {
+            mainGrid.style.display = 'grid';
+            
+            contentSections.forEach(section => {
+                section.classList.remove('active');
+                section.style.display = 'none';
+            });
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        // نسخ النص
+        function copyToClipboard(element) {
+            const textToCopy = element.textContent || element.innerText;
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                alert('تم نسخ النص بنجاح!');
+            }).catch(err => {
+                console.error('Failed to copy text: ', err);
+            });
+        }
+
+        
+  function copyHadith(button) {
+    // يبحث عن العنصر الأب للزر
+    const hadithCard = button.closest(".hadith-card");
+    if (!hadithCard) return;
+
+    // يبحث عن النص داخل العنصر
+    const hadithText = hadithCard.querySelector(".hadith-text");
+    if (!hadithText) return;
+
+    // ينسخ النص
+    const text = hadithText.textContent || hadithText.innerText;
+    navigator.clipboard.writeText(text).then(() => {
+      alert("✅ تم نسخ الحديث بنجاح!");
+    }).catch((err) => {
+      console.error("❌ فشل النسخ:", err);
+    });
+  }
+
+
+        
+        // حفظ العناصر
+        function saveItem(title, content) {
+            let savedItems = JSON.parse(localStorage.getItem('savedItems')) || [];
+            const newItem = { title, content, id: Date.now() };
+            savedItems.push(newItem);
+            localStorage.setItem('savedItems', JSON.stringify(savedItems));
+            alert('تم حفظ العنصر بنجاح!');
+            displaySavedItems();
+        }
+        
+        // عرض العناصر المحفوظة
+        function displaySavedItems() {
+            const savedItems = JSON.parse(localStorage.getItem('savedItems')) || [];
+            const savedItemsList = document.getElementById('savedItemsList');
+            savedItemsList.innerHTML = '';
+            
+            if (savedItems.length === 0) {
+                savedItemsList.innerHTML = '<p>لا توجد عناصر محفوظة بعد.</p>';
+                return;
+            }
+            
+            savedItems.forEach(item => {
+                const itemElement = document.createElement('div');
+                itemElement.className = 'saved-item';
+                itemElement.innerHTML = `
+                    <h4>${item.title}</h4>
+                    <p>${item.content.substring(0, 100)}...</p>
+                    <button class="copy-btn" onclick="copyToClipboard(this.parentElement)">نسخ</button>
+                    <button class="clear-btn" onclick="removeSavedItem(${item.id})">حذف</button>
+                `;
+                savedItemsList.appendChild(itemElement);
+            });
+        }
+        
+        // حذف عنصر محفوظ
+        function removeSavedItem(id) {
+            let savedItems = JSON.parse(localStorage.getItem('savedItems')) || [];
+            savedItems = savedItems.filter(item => item.id !== id);
+            localStorage.setItem('savedItems', JSON.stringify(savedItems));
+            displaySavedItems();
+        }
+        
+        // مسح جميع العناصر المحفوظة
+        function clearSavedItems() {
+            if (confirm('هل أنت متأكد من رغبتك في حذف جميع العناصر المحفوظة؟')) {
+                localStorage.removeItem('savedItems');
+                displaySavedItems();
+            }
+        }
+        
+        // عرض العناصر المحفوظة عند تحميل الصفحة
+        window.onload = function() {
+            displaySavedItems();
+            // إظهار الشبكة الرئيسية عند التحميل
+            mainGrid.style.display = 'grid';
+            // إخفاء جميع الأقسام عند التحميل
+            contentSections.forEach(section => {
+                section.style.display = 'none';
+            });
+        };
+    </script>
+</body>
+</html>  
+    
